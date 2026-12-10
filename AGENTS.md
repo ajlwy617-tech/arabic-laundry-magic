@@ -45,3 +45,9 @@ Common findings:
   handler.
 - Component defined inside a component: move it to module level.
 - File over 600 lines: move a component, hook or helper into its own file.
+
+## Site structure
+- Content (services, plans) lives in src/lib/services.ts; service pages render from it via /services/$slug — add services there, not new route files.
+- Contact details and the WhatsApp link helper live in src/lib/contact-info.ts.
+- Forms save through server functions in src/lib/forms.functions.ts into booking_requests / contact_messages (RLS on, no public policies; inserts use the admin client server-side).
+- Images are CDN assets referenced through src/lib/assets.ts.
